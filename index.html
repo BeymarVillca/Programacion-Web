@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PerfilesTech</title>
+    <!---------------------------------------LINK DE BOOTSTRAP {CSS} ----------------------------------->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --negro: #001a33;
+            --celeste: #67fff7;
+            --border-width: 7px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /*---------- ESTILOS DEL NAVBAR - {ESTILO PERSONALIZADO}--------*/
+        .navbar {
+            background-color: var(--negro) !important;
+            border-bottom: var(--border-width) solid var(--celeste);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        /* -------------------------------------------------------------*/
+
+
+         /* -----------ESTILOS DEL CARRUSEL {ALTURA}-------------------*/
+        .carousel-item {
+            height: 450px;
+            background-color: #000;
+        }
+        .carousel-item img {
+            opacity: 0.6;
+            object-fit: cover;
+            height: 100%;
+        }
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--celeste);
+            border-radius: 15px;
+            padding: 30px;
+            bottom: 20%;
+        }
+        /* -------------------------------------------------------------*/
+
+
+        /* -----------ESTILOS DE CARDS DE ESTUDIANTES -----------------*/
+        .card-estudiante {
+            border: var(--border-width) solid #000 ;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #fff;
+        }
+        .card-estudiante:hover {
+            transform: translateY(-10px);
+            box-shadow: 12px 12px 12px var(--celeste);
+        }
+        .card-img-top {
+            height: 280px;
+            object-fit: cover;
+            border-bottom: var(--border-width) solid #000;
+        }
+        /* -------------------------------------------------------------*/
+        
+
+        /*-----------------------OTROS ESTILOS EXTRAS------------------*/
+        .btn-ver {
+            background-color: var(--celeste);
+            color: #000;
+            font-weight: 700;
+            border: 2px solid #000;
+            border-radius: 0;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-ver:hover {
+            background-color: #000;
+            color: var(--celeste);
+        }
+        
+        .ayuda-centro-conocimiento {
+            margin-left: 150px;
+        }
+
+        /* -------------------------------------------------------------*/
+
+    </style>
+</head>
+<body>
+
+    
+
+<!--------------------------------------------- NAVBAR {NAVEGACION}--------------------------------------->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-uppercase" href="#"><i class="fa-solid fa-code me-2"></i>INICIO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item ms-lg-3">
+                        <span class="badge bg-warning text-dark p-2 border border-dark"><i class="fa-solid fa-user me-1"></i> Perfil </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<!------------------------------------------------------------------------------------------------------->
+
+
+
+<!---------------------------- CARRUSEL {PANEL DE IMAGENES DEL INSTITUTO} ------------------------------->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="imagenes/PANTALLA3.jpg" class="d-block w-100" alt="Código">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2 class="display-5 fw-bold">TechInstitute</h2>
+                    <p class="lead">Espacio academico enfocado en la tecnologia y sistemas.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="imagenes/PANTALLA1.jpg" class="d-block w-100" alt="Estudiantes">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2 class="display-5 fw-bold">LIDERAZGO ACADEMICO</h2>
+                    <p class="lead">Representantes destacados de la gestión académica 2026, de la carrera de sistemas.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="imagenes/PANTALLA2.jpg" class="d-block w-100" alt="Investigación">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2 class="display-5 fw-bold">PROYECTOS DE PROGRAMACION</h2>
+                    <p class="lead">Se aplican y visualizan las capacidades que ofrecen cada uno de estos estudiantes de la carrera de sistemas.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+<!------------------------------------------------------------------------------------------------------->
+
+
+<!---------------------------ESTRUCTURA DE LAS COLUMNAS {TODOS LOS ESTUDIANTES} ------------------------->
+    <main class="container py-5" id="galeria">
+        <div class="row mb-5">
+            <div class="col-12 border-start border-5 border-success ps-4">
+                <h2 class="fw-bold text-uppercase">NOMINA DE ESTUDIANTES</h2>
+            </div>
+        </div>
+
+
+
+        <div class="row g-4">
+
+<!---------------------------------------------ESTUDIANTE 1 {HEVER VILA}--------------------------------------------->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card card-estudiante">
+                    <img src="imagenes/USUARIO1.jpg" class="card-img-top" alt="Avatar">
+                    <div class="card-body p-4">
+                        <span class="badge bg-success mb-2 p-2">3er Año</span>
+                        <h5 class="card-title fw-bold">Hever Vila</h5>
+                        <p class="card-text text-muted small mb-3">Estudiante de sistemas interesado en desarrollo backend, bases de datos y ciberseguridad.</p>
+                        <!------ MODAL {VINCULO A HEVER VILA} ----->
+                        <button class="btn btn-ver" data-bs-toggle="modal" data-bs-target="#modalUSUARIO1">VER PERFIL</button>
+                    </div>
+                </div>
+            </div>
+<!------------------------------------------------------------------------------------------------------------------>
+
+
+<!---------------------------------------------ESTUDIANTE 2 {ALVARO LANDAETA}--------------------------------------------->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card card-estudiante">
+                    <img src="imagenes/USUARIO2.jpg" class="card-img-top" alt="Avatar">
+                    <div class="card-body p-4">
+                        <span class="badge bg-success mb-2 p-2">3er Año</span>
+                        <h5 class="card-title fw-bold">Alvaro Landaeta</h5>
+                        <p class="card-text text-muted small mb-3">Estudiante de sistemas con experiencia en Python, Java y SQL. Le gusta construir proyectos web.</p>
+                        <!------ MODAL {VINCULO A ALVARO LANDAETA} ----->
+                        <button class="btn btn-ver" data-bs-toggle="modal" data-bs-target="#modalUSUARIO2">VER PERFIL</button>
+                    </div>
+                </div>
+            </div>
+<!------------------------------------------------------------------------------------------------------------------>
+
+
+<!---------------------------------------------ESTUDIANTE 3 {JHON ALAN}--------------------------------------------->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card card-estudiante">
+                    <img src="imagenes/USUARIO3.jpg" class="card-img-top" alt="Avatar">
+                    <div class="card-body p-4">
+                        <span class="badge bg-success mb-2 p-2">3er Año</span>
+                        <h5 class="card-title fw-bold">Jhon Alan</h5>
+                        <p class="card-text text-muted small mb-3">Estudiante de sistemas interesado en analisis de datos, machine learning y Python. Busca aplicar programacion a problemas reales.</p>
+                        <!------ MODAL {VINCULO A JHON ALAN} ----->
+                        <button class="btn btn-ver" data-bs-toggle="modal" data-bs-target="#modalUSUARIO3">VER PERFIL</button>
+                    </div>
+                </div>
+            </div>
+<!------------------------------------------------------------------------------------------------------------------>
+
+
+        </div>
+    </main>
+
+
+<!-------------------------- MODALES INDIVIDUALES PARA LOS TRES ESTUDIANTES ---------------------------------------->
+
+
+<!-------------------------------- MODALES PARA EL ESTUDIANTE HEVER VILA ------------------------------------------->
+
+    <div class="modal fade" id="modalUSUARIO1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-dark border-3 rounded-0">
+                <div class="modal-header bg-dark text-white border-bottom border-warning">
+                    <h5 class="modal-title fw-bold">ESTUDIANTE</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/USUARIO1.jpg" style="height: 300px;width: 300px;" class="rounded-circle border border-3 border-dark mb-3 shadow" alt="Foto">
+                        <h4 class="fw-bold mb-0">Hever Vila</h4>
+                        <p class="text-muted fw-semibold">CI: 10067328</p>
+                    </div>
+                    <hr>
+                    <h6 class="fw-bold text-uppercase mb-3"><i class="fa-solid fa-chart-line me-2 text-warning ayuda-centro-conocimiento"></i>Conocimientos</h6>
+                    <hr>
+
+                <div>
+
+                    <p class="fw-bolder">Java</p>
+                    <div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-success" style="width: 92%">92%</div>
+                    </div>
+
+                    <p class="fw-bolder">Assembly</p>
+                    <div class="progress" role="progressbar" aria-label="Info example" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-info" style="width: 54%">54%</div>
+                    </div>
+
+                    <p class="fw-bolder">Python</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-warning" style="width: 32%">32%</div>
+                    </div>
+
+                    <p class="fw-bolder">JavaScript</p>
+                    <div class="progress" role="progressbar" aria-label="Danger example" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-danger" style="width: 64%">64%</div>
+                    </div>
+
+                    <p class="fw-bolder">SQL</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-primary" style="width: 78%">78%</div>
+                    </div>
+                       
+                </div>
+
+                </div>
+                <div class="modal-footer"><button class="btn btn-dark w-100 fw-bold py-3" data-bs-dismiss="modal">CERRAR</button></div>
+            </div>
+        </div>
+    </div>
+    <!------------------------------------------------------------------------------------------------------------------>
+
+
+    <!-------------------------------- MODALES PARA EL ESTUDIANTE ALVARO LANDAETA -------------------------------------->
+    <div class="modal fade" id="modalUSUARIO2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-dark border-3 rounded-0">
+                <div class="modal-header bg-dark text-white border-bottom border-warning">
+                    <h5 class="modal-title fw-bold">ESTUDIANTE</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/USUARIO2.jpg" style="height: 300px;width: 300px;" class="rounded-circle border border-3 border-dark mb-3 shadow" alt="Foto">
+                        <h4 class="fw-bold mb-0">Alvaro Landaeta</h4>
+                        <p class="text-muted fw-semibold">CI: 10098347</p>
+                    </div>
+                    <hr>
+                    <h6 class="fw-bold text-uppercase mb-3"><i class="fa-solid fa-chart-line me-2 text-warning ayuda-centro-conocimiento"></i>Conocimientos</h6>
+                    <hr>
+
+                <div>
+
+                    <p class="fw-bolder">Java</p>
+                    <div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-success" style="width: 86%">86%</div>
+                    </div>
+
+                    <p class="fw-bolder">Assembly</p>
+                    <div class="progress" role="progressbar" aria-label="Info example" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-info" style="width: 47%">47%</div>
+                    </div>
+
+                    <p class="fw-bolder">Python</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-warning" style="width: 79%">79%</div>
+                    </div>
+
+                    <p class="fw-bolder">JavaScript</p>
+                    <div class="progress" role="progressbar" aria-label="Danger example" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-danger" style="width: 64%">64%</div>
+                    </div>
+
+                    <p class="fw-bolder">SQL</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-primary" style="width: 85%">85%</div>
+                    </div>
+                       
+                </div>
+
+                </div>
+                <div class="modal-footer"><button class="btn btn-dark w-100 fw-bold py-3" data-bs-dismiss="modal">CERRAR</button></div>
+            </div>
+        </div>
+    </div>
+<!------------------------------------------------------------------------------------------------------------------>
+
+
+<!--------------------------------- MODALES PARA EL ESTUDIANTE JHON ALAN -------------------------------------->
+    <div class="modal fade" id="modalUSUARIO3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-dark border-3 rounded-0">
+                <div class="modal-header bg-dark text-white border-bottom border-warning">
+                    <h5 class="modal-title fw-bold">ESTUDIANTE</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/USUARIO3.jpg" style="height: 300px;width: 300px;" class="rounded-circle border border-3 border-dark mb-3 shadow" alt="Foto">
+                        <h4 class="fw-bold mb-0">Jhon Alan</h4>
+                        <p class="text-muted fw-semibold">CI: 10065734</p>
+                    </div>
+                    <hr>
+                    <h6 class="fw-bold text-uppercase mb-3"><i class="fa-solid fa-chart-line me-2 text-warning ayuda-centro-conocimiento"></i>Conocimientos</h6>
+                    <hr>
+
+                <div>
+
+                    <p class="fw-bolder">Java</p>
+                    <div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-success" style="width: 71%">71%</div>
+                    </div>
+
+                    <p class="fw-bolder">Assembly</p>
+                    <div class="progress" role="progressbar" aria-label="Info example" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-info" style="width:62%">62%</div>
+                    </div>
+
+                    <p class="fw-bolder">Python</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-warning" style="width: 87%">87%</div>
+                    </div>
+
+                    <p class="fw-bolder">JavaScript</p>
+                    <div class="progress" role="progressbar" aria-label="Danger example" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-danger" style="width: 43%">43%</div>
+                    </div>
+
+                    <p class="fw-bolder">SQL</p>
+                    <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 10px">
+                    <div class="progress-bar text-bg-primary" style="width: 92%">92%</div>
+                    </div>
+                       
+                </div>
+
+                </div>
+                <div class="modal-footer"><button class="btn btn-dark w-100 fw-bold py-3" data-bs-dismiss="modal">CERRAR</button></div>
+            </div>
+        </div>
+    </div>
+<!------------------------------------------------------------------------------------------------------------------>
+
+
+
+
+    <!---------------------------------------LINK DE BOOTSTRAP {BUNDLE}} ----------------------------------->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
